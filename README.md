@@ -20,3 +20,11 @@ Static mobile-first web app with hotspot search/sort, demo live meter, exact-cos
 No connecting to private WiFi without owner consent. No password cracking/sharing. No hidden charges. Price, cap and live usage visible before and during session.
 
 Built by Macdonald Akadonye.
+
+## Macdonald's clarified model (2027-01-01)
+- Both WiFi owner and buyer use the WiFiKudi app.
+- Buyer sees nearby available WiFi in-app, taps connect, pays a small amount, and usage is calculated as they consume.
+- Buyer never receives owner's WiFi password; connection is provisioned by app/router technology.
+- Owner also has app/account details in system; after session ends, platform transfers owner's earnings and keeps commission.
+- Positioning: normal hotspot sharing, but safely extended from friends to strangers through identity, metering, escrow-like payment hold, ratings and auto-disconnect.
+- Implementation note: holding customer funds and paying owners must run through a licensed payment partner (e.g. Paystack/Flutterwave split/escrow features where available), not an unlicensed company wallet. Phone-only hotspot metering/control is limited on iOS/Android; accurate version uses compatible router/access point, captive portal, RADIUS accounting, client isolation and auto-disconnect. App-only MVP can use vouchers/QR + VPN/device metering for pilots, with lower accuracy.
