@@ -28,3 +28,6 @@ Built by Macdonald Akadonye.
 - Owner also has app/account details in system; after session ends, platform transfers owner's earnings and keeps commission.
 - Positioning: normal hotspot sharing, but safely extended from friends to strangers through identity, metering, escrow-like payment hold, ratings and auto-disconnect.
 - Implementation note: holding customer funds and paying owners must run through a licensed payment partner (e.g. Paystack/Flutterwave split/escrow features where available), not an unlicensed company wallet. Phone-only hotspot metering/control is limited on iOS/Android; accurate version uses compatible router/access point, captive portal, RADIUS accounting, client isolation and auto-disconnect. App-only MVP can use vouchers/QR + VPN/device metering for pilots, with lower accuracy.
+
+## Free map stack to use
+MapLibre GL JS for basemap/3D, react-map-gl if React, deck.gl for heat/routes, supercluster for hotspot clustering, terra-draw for radius selection, Turf for distance/nearby, ngraph.path for routes, H3 for coverage hexagons, PMTiles for self-hosted tiles, Overture Maps for free place data. This avoids per-use map billing for pilot scale.
