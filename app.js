@@ -1,0 +1,11 @@
+const spots=[
+{name:'Sleekblue Media Houz',area:'Owerri',type:'Business',price:50,speed:25,distance:120,rating:4.8},
+{name:'Student Hostel Hub',area:'Ihiagwa',type:'Hostel',price:40,speed:15,distance:450,rating:4.6},
+{name:'Café Workspace',area:'New Owerri',type:'Café',price:70,speed:40,distance:800,rating:4.9},
+{name:'Community Library',area:'Owerri Municipal',type:'Public',price:30,speed:10,distance:1100,rating:4.5}];
+let timer=null,used=0,cap=0,price=0;
+const $=s=>document.querySelector(s);
+function render(){let q=$('#q').value.toLowerCase(),s=$('#sort').value;let data=spots.filter(x=>(x.name+x.area+x.type).toLowerCase().includes(q)).sort((a,b)=>s==='price'?a.price-b.price:s==='speed'?b.speed-a.speed:a.distance-b.distance);$('#list').innerHTML=data.map((x,i)=>`<article class="card"><span class="tag">${x.type}</span><h3>${x.name}</h3><p>${x.area} • ${x.distance}m away • ⭐ ${x.rating}</p><p class="price">₦${x.price}<small>/100MB</small></p><p>Up to ${x.speed} Mbps • owner-approved • guest network</p><label>Data cap <select id="cap${i}"><option>100</option><option>250</option><option>500</option><option>1000</option></select> MB</label><br><br><button onclick="start(${x.price},document.getElementById('cap${i}').value,'${x.name}')">Connect & start meter</button></article>`).join('')}
+window.start=(p,c,name)=>{price=p;cap=+c;used=0;clearInterval(timer);$('#stop').disabled=false;$('#sessionText').textContent=`Connected to ${name}. Cap ${cap}MB at ₦${price}/100MB. Demo meter running.`;timer=setInterval(()=>{used=Math.min(cap,used+Math.random()*7);$('#used').textContent=used.toFixed(1)+' MB used';$('#cost').textContent='₦'+Math.ceil(used/100*price);$('#usageBar').style.width=(used/cap*100)+'%';if(used>=cap)stop()},700)};
+function stop(){clearInterval(timer);$('#stop').disabled=true;$('#sessionText').textContent=`Session stopped. Exact demo charge: ₦${Math.ceil(used/100*price)} for ${used.toFixed(1)}MB. Unused authorization would be released.`}
+$('#stop').onclick=stop;$('#q').oninput=render;$('#sort').onchange=render;$('#ownerForm').onsubmit=e=>{e.preventDefault();$('#ownerMsg').textContent='✅ Owner waitlist saved on this device. Next step: router compatibility and payout verification.';e.target.reset()};render();
